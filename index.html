@@ -121,7 +121,7 @@ header h1,#banner h1,nav a,#bar a,h2,h3,th,summary,button,.code,.info .t,.series
 <body>
 <div class="wrap">
 <header>
-<h1><small class="upd" title="最後更新（台灣時間）">2026-12-21 23:59</small>院內新骨折逐例討論 <span id="total"></span></h1>
+<h1><small class="upd" title="最後更新（台灣時間）">2026-12-22 00:00</small>院內新骨折逐例討論 <span id="total"></span></h1>
 <nav id="filters"></nav>
 </header>
 
@@ -281,7 +281,7 @@ window.FX_SYNC_CORE = (function () {
 })();
 /*SYNC-END*/
 var D=null;
-var REPO="Droideight/ortho-fx-station-data",API="https://api.github.com",TOK="fx_station_gh_token";
+var REPO="Droideight/ortho-fx-station-data",API=window.FX_API||"https://api.github.com",TOK="fx_station_gh_token";
 var K="fx_station_v1",S={R:{},cur:0,f:"all"},view=[],sync=null;
 try{var s0=JSON.parse(localStorage.getItem(K));if(s0&&s0.R){S=s0}}catch(e){}
 function stamp(t){return typeof t==="number"?t:(Date.parse(t)||0)}
