@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>院內新骨折逐例討論</title>
+<style>
+:root{--bg:#e4e4e4;--paper:#fff;--ink:#000;--muted:#555;--line:#a8a8a8;--bone:#b8924a;--bone-fill:#efe2c4;--bone-deep:#7a5a20;--accent:#1f3a60;--accent-soft:#dfe6ee;--clin:#9b2a1a;--clin-soft:#f6e6e0;--ok:#2a6a2a;--bad:#b00000;
+--f-display:"Times New Roman","PMingLiU","新細明體",serif;--f-body:"PMingLiU","新細明體","MingLiU","細明體","Times New Roman",serif;--f-mono:"Courier New","MingLiU",monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75;margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+header{display:flex;flex-direction:column;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:20px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0;text-wrap:balance}
+h1 span{color:var(--bone-deep)}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{font-family:var(--f-mono);font-size:12.5px;color:var(--accent);text-decoration:none;border:1px solid var(--line);padding:3px 10px;border-radius:999px;background:var(--paper)}
+nav a:hover,nav a:focus-visible{border-color:var(--accent);outline:none}
+section{display:flex;flex-direction:column;gap:16px}
+h2{font-family:var(--f-display);font-weight:600;font-size:28px;line-height:1.2;margin:0;display:flex;gap:12px;align-items:baseline;text-wrap:balance}
+h2 .q{font-family:var(--f-mono);font-size:13px;color:var(--bone-deep);font-weight:500;border:1px solid var(--bone);padding:1px 7px;border-radius:4px}
+h3{font-size:17px;margin:4px 0 0}
+p{margin:0;max-width:68ch}
+ul,ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:4px;max-width:68ch}
+a{color:var(--accent)}
+.cap{font-size:13px;color:var(--muted)}
+.cap b{color:var(--ink);font-family:var(--f-mono);font-weight:500}
+.clin{background:var(--clin-soft);padding:12px 16px;display:flex;flex-direction:column;gap:6px}
+.clin .tag{font-family:var(--f-mono);font-size:11.5px;color:var(--clin)}
+.clin p,.clin ul{font-size:15px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:15px;background:var(--paper)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-family:var(--f-mono);font-weight:500;font-size:12.5px;color:var(--muted);background:var(--bg)}
+
+body{font-size:14px;line-height:1.6;padding-block:12px 24px}
+.wrap{max-width:900px;background:var(--paper);border:1px solid #808080;gap:22px;padding-bottom:0}
+.wrap>section{padding-left:18px;padding-right:18px}
+header{background:#1f3a60;color:#fff;border-bottom:3px solid #b8860b;padding:12px 18px 0;gap:6px}
+h1{font-size:26px;color:#fff;font-weight:bold;font-family:var(--f-display)}
+h1 span{color:#e8d7a8;font-size:18px}
+nav{background:#ece9d8;margin:6px -18px 0;padding:4px 18px;border-top:1px solid #808080;gap:2px 0}
+nav a{font-family:var(--f-body);font-size:13px;color:#0033cc!important;text-decoration:underline;border:none!important;border-right:1px solid #999!important;border-radius:0;background:none;padding:0 8px}
+nav a:hover{color:#cc0000!important}
+h2{font-family:var(--f-display);font-size:20px;border-bottom:2px solid #1f3a60;padding-bottom:3px;color:#1f3a60}
+h2 .q{font-family:var(--f-body);font-size:12px;color:#fff;background:#1f3a60;border:none;border-radius:0;padding:0 6px}
+h3{font-size:15px;color:#1f3a60;font-family:var(--f-display)}
+p,ul,ol{max-width:none}
+.fig,.panel{border:2px groove #d0d0d0;border-radius:0}
+.cap{font-size:12px;color:#444}
+.cap b{font-family:var(--f-body);font-weight:bold}
+.clin{background:#fffbe6;border:1px solid #c9b46a;border-left-width:1px;padding:8px 12px}
+.clin .tag{font-family:var(--f-body);text-transform:none;letter-spacing:0;font-weight:bold;color:#7a5a00;font-size:13px}
+table{font-size:13px}
+th{background:#e8e8e8;color:#000;font-family:var(--f-body);font-size:13px;letter-spacing:0;font-weight:normal}
+th,td{border-color:#b0b0b0}
+.nw{white-space:nowrap}
+
+body{font-size:17px;padding-bottom:0}
+.wrap{gap:18px}
+nav a{font-size:15px;cursor:pointer}
+nav a.on{color:#900!important;font-weight:bold;text-decoration:none}
+h2{font-size:22px}
+table{font-size:16px;min-width:0}
+th{font-size:15px;white-space:nowrap}
+.pos{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pos .where{font-size:20px;font-weight:bold;color:#1f3a60;margin-right:auto}
+button,input,textarea{font-family:var(--f-body);font-size:16px;color:#000}
+button{border-radius:2px;background:#f0f0f0;border:1px solid #999;padding:6px 14px;cursor:pointer}
+button:hover{border-color:#1f3a60}
+input,textarea{border:1px solid #999;border-radius:2px;padding:6px 8px;background:#fff}
+#jump{width:7em}
+.state{display:inline-block;border:1px solid #808080;padding:0 10px;font-weight:bold;background:#f0f0f0}
+.state.done{border-color:var(--ok);color:var(--ok)}
+.state.chg{border-color:var(--bad);color:var(--bad)}
+.ev3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.panel{background:var(--paper);padding:10px 14px;min-width:0}
+.panel h3{margin:0 0 6px}
+.ev{margin:0 0 10px;line-height:1.5}
+.ev .when{font-weight:bold}
+.ev .lv{color:#900;font-weight:bold}
+.ev .kind{color:#444;font-size:15px}
+.none{color:#555}
+tr.hl td{background:#fffbe6}
+tr.rt{display:none}
+body.all tr.rt{display:table-row}
+td.meta{white-space:nowrap;color:#333}
+td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#warn{color:var(--bad);font-weight:bold}
+#sync{font-size:15px;color:#555}
+#sync.fail{color:var(--bad);font-weight:bold}
+#tok{width:22em;max-width:100%}
+body.nodata .wrap>section~section,body.nodata .wrap>.decide,body.nodata #filters,body.nodata .pos>:not(#tokbtn):not(#sync){display:none!important}
+.wrap>.decide{position:sticky;bottom:0;background:#ece9d8;border-top:2px solid #1f3a60;padding:10px 18px 12px;display:grid;grid-template-columns:auto auto auto 10em 1fr auto;gap:10px;align-items:stretch}
+.decide button.v{font-size:20px;min-height:56px;min-width:150px;font-weight:bold}
+.decide button.v.sel{border:2px inset #900;color:#900;background:#fff}
+.decide textarea{resize:none;height:56px}
+@media(max-width:900px){.ev3{grid-template-columns:1fr}.wrap>.decide{grid-template-columns:repeat(3,minmax(0,1fr))}.decide button.v{min-width:0;font-size:16px;padding:4px}.decide input,.decide textarea,.decide #clear{grid-column:1/-1}.pos .where{font-size:17px;flex-basis:100%}}
+</style>
+<style>
+html,body{background:#e4e4e4}
+body{margin:0!important;padding:12px 8px 24px!important}
+body>.wrap,body>#page{box-sizing:border-box;max-width:980px!important;width:auto!important;margin:0 auto!important;border:1px solid #808080}
+.wrap>header,#banner{padding:12px 18px 0!important;margin:0!important}
+.wrap>header nav{margin:6px -18px 0!important;padding:4px 10px!important}
+.wrap>*:not(header){padding-left:18px!important;padding-right:18px!important}
+.wrap>header h1,#banner h1{font-size:26px!important;line-height:1.2!important;margin:2px 0 8px!important}
+.wrap>header h1,#banner h1{position:relative!important;padding-right:120px!important}
+.upd{position:absolute;right:0;bottom:0;margin:0;font:normal 12px/1.6 "PMingLiU","新細明體","Times New Roman",serif!important;color:#cfd8e3!important;white-space:nowrap}
+@media (max-width:600px){.wrap>header,#banner{padding:10px 12px 0!important}
+.wrap>header nav{margin:6px -12px 0!important;padding:4px 4px!important}
+.wrap>*:not(header){padding-left:12px!important;padding-right:12px!important}
+.wrap>header h1,#banner h1{font-size:24px!important;padding-right:0!important;margin:2px 0 4px!important}
+.wrap>header h1>span,#banner h1>span{display:block!important;margin:3px 0 0!important;padding-right:112px;font-size:17px!important;line-height:1.3!important}
+.wrap>header h1:not(:has(>span)),#banner h1:not(:has(>span)){padding-right:112px!important}
+.upd{bottom:1px}}
+header h1,#banner h1,nav a,#bar a,h2,h3,th,summary,button,.code,.info .t,.series h2,.upd{word-break:keep-all;overflow-wrap:break-word}
+.upd,nav a,#bar a{white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1><small class="upd" title="最後更新（台灣時間）">2026-12-21 23:59</small>院內新骨折逐例討論 <span id="total"></span></h1>
+<nav id="filters"></nav>
+</header>
+
+<section>
+<div class="pos">
+<span class="where" id="where"></span>
+<span class="state" id="state"></span>
+<button id="prev">上一位</button>
+<button id="next">下一位</button>
+<input id="jump" inputmode="numeric" placeholder="Excel 列號" aria-label="輸入 Excel 列號後按輸入鍵">
+<button id="exp">匯出討論結果</button>
+<button id="imp">匯入討論結果</button>
+<input type="file" id="file" accept=".json" hidden>
+<button id="tokbtn">GitHub 權杖</button>
+<span id="sync"></span>
+</div>
+<div class="pos" id="tokrow" hidden>
+<input type="password" id="tok" autocomplete="off" placeholder="貼上 GitHub 權杖" aria-label="GitHub 權杖">
+<button id="toksave">存在這台裝置</button>
+<button id="tokclr">清掉這台的權杖</button>
+<span id="tokmsg"></span>
+</div>
+<p id="warn" hidden></p>
+</section>
+
+<section>
+<h2>病人與手術</h2>
+<div class="tbl"><table>
+<tr><th>Excel 列</th><th>組別</th><th>手術日</th><th>年齡與性別</th><th>術前 T-score</th><th>治療的骨折節</th><th>預防節</th></tr>
+<tr><td class="num" id="f_r"></td><td id="f_g"></td><td class="num" id="f_d"></td><td id="f_p"></td><td class="num" id="f_t"></td><td id="f_ix"></td><td id="f_pl"></td></tr>
+</table></div>
+<div class="tbl"><table>
+<tr><th>登錄表已記的新骨折</th><td id="f_reg"></td></tr>
+<tr><th>院內手術紀錄</th><td id="f_hop"></td></tr>
+<tr><th>登錄表與院內的差異</th><td id="f_hmm"></td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>目前的判定</h2>
+<div class="tbl"><table>
+<tr><th>判定</th><th>新骨折節位</th><th>最早證據</th><th>判定時的備註</th></tr>
+<tr><td id="f_pv" style="font-weight:bold;white-space:nowrap"></td><td id="f_pvl"></td><td id="f_fe" style="white-space:nowrap"></td><td id="f_pvn"></td></tr>
+</table></div>
+<div class="clin" id="f_autobox"><div class="tag">未經逐一判讀</div></div>
+<div class="clin" id="f_tybox"><div class="tag" id="f_tyl"></div><div id="f_tys"></div></div>
+</section>
+
+<section>
+<h2>紀錄裡的證據</h2>
+<div class="ev3">
+<div class="panel"><h3>門診的鮑醫師紀錄</h3><div id="e_c"></div></div>
+<div class="panel"><h3>影像報告</h3><div id="e_i"></div></div>
+<div class="panel"><h3>再手術</h3><div id="e_o"></div></div>
+</div>
+<p class="cap" id="f_xo"></p>
+</section>
+
+<section>
+<h2>程式的逐節評分</h2>
+<p class="cap" id="f_score"></p>
+<div class="tbl"><table id="f_lvl"></table></div>
+</section>
+
+<section>
+<h2>院內紀錄時間軸</h2>
+<p class="cap"><label><input type="checkbox" id="all"> 顯示全部例行 X 光</label></p>
+<div class="tbl"><table id="f_tl"></table></div>
+</section>
+
+<div class="decide">
+<button class="v" data-v="新骨折">1　新骨折</button>
+<button class="v" data-v="不是新骨折">2　不是新骨折</button>
+<button class="v" data-v="無法判定">3　無法判定</button>
+<input id="lv" placeholder="新骨折節位" aria-label="新骨折節位">
+<textarea id="why" placeholder="討論備註" aria-label="討論備註"></textarea>
+<button id="clear">清除</button>
+</div>
+</div>
+
+<script>
+/*SYNC-BEGIN*/
+window.FX_SYNC_CORE = (function () {
+  function merge(a, b) {
+    var out = {}, k;
+    for (k in a) out[k] = a[k];
+    for (k in b) { var x = b[k], y = out[k]; if (x && (!y || (x.t || 0) > (y.t || 0))) out[k] = x; }
+    return out;
+  }
+  function newer(a, b) { for (var k in a) { if (!b[k] || (a[k].t || 0) > (b[k].t || 0)) return true; } return false; }
+  function b64enc(s) { return btoa(unescape(encodeURIComponent(s))); }
+  function b64dec(s) { return decodeURIComponent(escape(atob(String(s).replace(/\s/g, '')))); }
+  function why(st) {
+    return st === 401 ? '權杖不對（401）' : st === 403 ? '權杖沒有寫入這個倉庫的權限（403）' : st === 404 ? '找不到倉庫或分支（404）' : '伺服器回 ' + st;
+  }
+  function Sync(o) {
+    var self = this, timer = null, busy = false, again = false;
+    var url = o.api + '/repos/' + o.repo + '/contents/' + o.path;
+    function hdr(json) {
+      var h = { Accept: 'application/vnd.github+json' }, t = o.token();
+      if (t) h.Authorization = 'Bearer ' + t;
+      if (json) h['Content-Type'] = 'application/json';
+      return h;
+    }
+    function pull() {
+      return o.fetch(url + '?ref=' + encodeURIComponent(o.branch) + '&t=' + Date.now(), { headers: hdr(false), cache: 'no-store' }).then(function (r) {
+        if (r.status === 404) return { doc: {}, sha: null };
+        if (!r.ok) throw new Error(why(r.status));
+        return r.json().then(function (j) {
+          var doc = {};
+          try { doc = JSON.parse(b64dec(j.content || '')) || {}; } catch (e) { doc = {}; }
+          return { doc: doc, sha: j.sha || null };
+        });
+      }, function () { throw new Error('連不上 GitHub'); });
+    }
+    self.load = function () {
+      return pull().then(function (r) {
+        var mine = r.doc[o.side] || {};
+        var before = o.local();
+        o.setLocal(merge(before, mine));
+        if (o.token() && newer(before, mine)) return self.push();
+        o.state(o.token() ? 'ok' : 'local');
+        return true;
+      }, function (e) { o.state('fail', e.message); return false; });
+    };
+    self.push = function () {
+      if (!o.token()) { o.state('local'); return Promise.resolve(false); }
+      if (busy) { again = true; return Promise.resolve(false); }
+      busy = true;
+      var tries = 0;
+      function attempt() {
+        return pull().then(function (r) {
+          var merged = merge(o.local(), r.doc[o.side] || {});
+          o.setLocal(merged);
+          var doc = r.doc; doc[o.side] = merged;
+          var body = { message: '討論結果', content: b64enc(JSON.stringify(doc)), branch: o.branch };
+          if (r.sha) body.sha = r.sha;
+          return o.fetch(url, { method: 'PUT', headers: hdr(true), body: JSON.stringify(body) }).then(function (w) {
+            if (w.ok) return true;
+            if ((w.status === 409 || w.status === 422) && ++tries < 5) return attempt();
+            throw new Error(why(w.status));
+          }, function () { throw new Error('連不上 GitHub'); });
+        });
+      }
+      return attempt().then(function () {
+        busy = false; o.state('ok');
+        if (again) { again = false; return self.push(); }
+        return true;
+      }, function (e) { busy = false; again = false; o.state('fail', e.message); return false; });
+    };
+    self.schedule = function () {
+      if (!o.token()) { o.state('local'); return; }
+      clearTimeout(timer); timer = setTimeout(self.push, o.delay);
+    };
+  }
+  return { merge: merge, Sync: Sync, b64enc: b64enc, b64dec: b64dec };
+})();
+/*SYNC-END*/
+var D=null;
+var REPO="Droideight/ortho-fx-station-data",API="https://api.github.com",TOK="fx_station_gh_token";
+var K="fx_station_v1",S={R:{},cur:0,f:"all"},view=[],sync=null;
+try{var s0=JSON.parse(localStorage.getItem(K));if(s0&&s0.R){S=s0}}catch(e){}
+function stamp(t){return typeof t==="number"?t:(Date.parse(t)||0)}
+Object.keys(S.R).forEach(function(k){S.R[k].t=stamp(S.R[k].t)});
+function $(x){return document.getElementById(x)}
+function el(tag,text,cls){var e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
+function token(){try{return localStorage.getItem(TOK)||""}catch(e){return ""}}
+function res(d){var a=S.R[d.r];return a&&!a.d?a:undefined}
+function done(d){var a=res(d);return !!(a&&a.v)}
+function changed(d){return done(d)&&res(d).v!==d.pv}
+var F=[
+["all","全部",function(){return true}],
+["u","原判定無法判定",function(d){return d.pv==="無法判定"}],
+["n","原判定新骨折",function(d){return d.pv==="新骨折"}],
+["x","原判定不是新骨折",function(d){return d.pv==="不是新骨折"}],
+["auto","未經逐一判讀",function(d){return d.auto===1}],
+["todo","尚未討論",function(d){return !done(d)}],
+["done","已討論",done],
+["chg","討論後改判",changed]];
+function filt(k){return F.filter(function(f){return f[0]===k})[0]||F[0]}
+function count(fn){return D.filter(fn).length}
+function save(){try{localStorage.setItem(K,JSON.stringify(S));$("warn").hidden=true}catch(e){$("warn").textContent="這個瀏覽器無法儲存討論結果，離開前要匯出。";$("warn").hidden=false}}
+function setMark(r,m){m.t=Date.now();S.R[r]=m;save();if(sync)sync.schedule()}
+function syncState(k,t){var x=$("sync");x.className=k==="fail"?"fail":"";x.textContent=k==="ok"?"已同步":k==="local"?"只存在這台":"同步失敗，"+(t||"")}
+function buildView(){var f=filt(S.f);view=[];D.forEach(function(d,i){if(f[2](d))view.push(i)});if(view.length&&view.indexOf(S.cur)<0)S.cur=view[0]}
+function keep(){var d=D[S.cur],a=res(d);if(!a)return;var l=$("lv").value.trim(),n=$("why").value.trim();if(l===(a.l||"")&&n===(a.n||""))return;setMark(d.r,{v:a.v,l:l,n:n})}
+function evs(id,arr){var b=$(id);b.textContent="";if(!arr.length){b.appendChild(el("div","沒有紀錄。","none"));return}
+arr.forEach(function(x){var p=el("div",undefined,"ev");p.appendChild(el("span",x[0],"when"));p.appendChild(el("span","　"+x[1]+"　"+x[2]+"　","kind"));p.appendChild(el("span",x[3],"lv"));p.appendChild(el("div",x[4]));b.appendChild(p)})}
+function head(){
+$("total").textContent=D.length+" 位";
+var n=$("filters");n.textContent="";
+F.forEach(function(f){var a=el("a",f[1]+" "+count(f[2])+" 位",S.f===f[0]?"on":"");a.onclick=function(){keep();S.f=f[0];buildView();save();render()};n.appendChild(a)})}
+function render(stay){
+head();
+var f=filt(S.f);
+if(!view.length){$("where").textContent="「"+f[1]+"」目前沒有病人。";return}
+var d=D[S.cur],a=res(d)||{},p=view.indexOf(S.cur);
+$("where").textContent="「"+f[1]+"」的第 "+(p+1)+" 位，共 "+view.length+" 位";
+var st=$("state");st.textContent=changed(d)?"討論後改判為"+a.v:(done(d)?"已討論，維持"+a.v:"尚未討論");st.className="state"+(changed(d)?" chg":(done(d)?" done":""));
+$("f_r").textContent=d.r;$("f_g").textContent=d.g.replace("·","，");$("f_d").textContent=d.d;$("f_p").textContent=d.a+" 歲，"+d.s+"性";$("f_t").textContent=d.t||"沒有資料";$("f_ix").textContent=d.ix;$("f_pl").textContent=d.pl;
+$("f_reg").textContent=d.reg;$("f_hop").textContent=d.hop;$("f_hmm").textContent=d.hmm||"無";$("f_hmm").style.color=d.hmm?"#b00000":"";$("f_hmm").style.fontWeight=d.hmm?"bold":"";
+$("f_pv").textContent=d.pv;$("f_pvl").textContent=d.pvl||"無";$("f_fe").textContent=d.fe||"無";$("f_pvn").textContent=d.pvn||"無";
+$("f_autobox").style.display=d.auto===1?"flex":"none";
+$("f_tybox").style.display=d.ty?"flex":"none";$("f_tyl").textContent=d.tyl||"";var ts=$("f_tys");ts.textContent="";(d.tys||[]).forEach(function(x){ts.appendChild(el("div",x))});
+evs("e_c",d.E.c);evs("e_i",d.E.i);evs("e_o",d.E.o);
+$("f_xo").textContent=d.xo?"術後紀錄另提到的未灌節位："+d.xo:"";$("f_xo").hidden=!d.xo;
+$("f_score").textContent="程式初判為"+d.v+"，信心"+d.cf+"。";
+var lt=$("f_lvl");lt.textContent="";
+if(d.lvl.length){var hr=el("tr");["節位","判定","分數","首見（月）","離骨水泥（節）","加減分","最強的一句"].forEach(function(v){hr.appendChild(el("th",v))});lt.appendChild(hr);
+d.lvl.forEach(function(x){var r=el("tr",undefined,x[1]==="新骨折"?"hl":"");x.forEach(function(v,j){r.appendChild(el("td",v,j>1&&j<5?"num":""))});lt.appendChild(r)})}
+else{var r0=el("tr");r0.appendChild(el("td","程式沒有找到任何沒灌過的節位。"));lt.appendChild(r0)}
+var t=$("f_tl");t.textContent="";
+if(d.tl.length){var h=el("tr");["日期","距離手術","來源","內容"].forEach(function(v){h.appendChild(el("th",v))});t.appendChild(h)}
+d.tl.forEach(function(x){var r=el("tr",undefined,(x[4]?"hl":"")+(x[5]?"":" rt"));[x[0],x[1],x[2]].forEach(function(v){r.appendChild(el("td",v,"meta"))});r.appendChild(el("td",x[3]));t.appendChild(r)});
+if(!d.tl.length){var r1=el("tr");r1.appendChild(el("td","院內沒有任何提到骨折或灌漿的紀錄。"));t.appendChild(r1)}
+if(!stay||document.activeElement!==$("lv"))$("lv").value=a.l!==undefined?a.l:(d.pvl||"");
+if(!stay||document.activeElement!==$("why"))$("why").value=a.n||"";
+document.querySelectorAll(".decide button.v").forEach(function(b){b.className="v"+(a.v===b.dataset.v?" sel":"")});
+if(!stay)window.scrollTo(0,0)}
+function move(k){keep();var p=view.indexOf(S.cur),n=p+k;if(p<0||n<0||n>=view.length)return;S.cur=view[n];save();render()}
+function decide(v){var d=D[S.cur];setMark(d.r,{v:v,l:$("lv").value.trim(),n:$("why").value.trim()});var p=view.indexOf(S.cur);if(p>=0&&p<view.length-1)S.cur=view[p+1];save();render()}
+function start(){
+document.body.classList.remove("nodata");
+if(S.cur>=D.length)S.cur=0;
+sync=new FX_SYNC_CORE.Sync({api:API,repo:REPO,branch:"main",path:"marks.json",side:"station",fetch:function(u,o){return window.fetch(u,o)},token:token,delay:2000,
+local:function(){return S.R},setLocal:function(m){S.R=m;save()},state:syncState});
+buildView();render();
+if(token())sync.load().then(function(){buildView();render(true)});else syncState("local")}
+function getData(){
+if(D){start();return}
+document.body.classList.add("nodata");
+if(!token()){$("tokrow").hidden=false;$("sync").textContent="";return}
+$("sync").textContent="讀取病人資料";
+fetch(API+"/repos/"+REPO+"/contents/data.json?ref=main&t="+Date.now(),{headers:{Accept:"application/vnd.github.raw+json",Authorization:"Bearer "+token()},cache:"no-store"}).then(function(r){
+if(!r.ok)throw new Error(r.status===401?"權杖不對":r.status===404?"權杖讀不到資料倉庫":"伺服器回 "+r.status);return r.json()}).then(function(j){D=j;start()},function(e){var x=$("sync");x.className="fail";x.textContent=e.message||"連不上 GitHub";$("tokrow").hidden=false})}
+document.querySelectorAll(".decide button.v").forEach(function(b){b.onclick=function(){decide(b.dataset.v)}});
+$("clear").onclick=function(){setMark(D[S.cur].r,{d:1});render()};
+$("prev").onclick=function(){move(-1)};$("next").onclick=function(){move(1)};
+$("all").onchange=function(){document.body.classList.toggle("all",$("all").checked)};
+$("lv").onblur=$("why").onblur=function(){keep()};
+$("jump").onkeydown=function(e){if(e.key!=="Enter")return;var r=$("jump").value.trim(),i=-1;D.forEach(function(d,k){if(d.r===r)i=k});
+if(i<0){$("jump").value="";$("jump").placeholder="查無此列";return}
+keep();if(view.indexOf(i)<0){S.f="all";buildView()}S.cur=i;$("jump").value="";$("jump").placeholder="Excel 列號";$("jump").blur();save();render()};
+document.addEventListener("keydown",function(e){var t=e.target.tagName;if(t==="INPUT"||t==="TEXTAREA"){if(e.key==="Escape")e.target.blur();return}
+if(!D||e.metaKey||e.ctrlKey||e.altKey)return;
+if(e.key==="1")decide("新骨折");else if(e.key==="2")decide("不是新骨折");else if(e.key==="3")decide("無法判定");
+else if(e.key==="ArrowRight"){e.preventDefault();move(1)}else if(e.key==="ArrowLeft"){e.preventDefault();move(-1)}
+else if(e.key==="a"||e.key==="A"){$("all").checked=!$("all").checked;$("all").onchange()}});
+$("exp").onclick=function(){keep();
+var rows=D.map(function(d){var a=res(d)||{};return {index_row:d.r,verdict_before:d.pv,levels_before:d.pvl||"",discussed:done(d),verdict_after:a.v||"",levels_after:a.v==="新骨折"?(a.l||""):"",note:a.n||"",time:a.t?new Date(a.t).toISOString():""}});
+var b=new Blob([JSON.stringify({saved:new Date().toISOString(),state:S,rows:rows},null,1)],{type:"application/json"}),u=URL.createObjectURL(b),l=document.createElement("a");l.href=u;l.download="station_verdicts.json";document.body.appendChild(l);l.click();l.remove()};
+$("imp").onclick=function(){$("file").click()};
+$("file").onchange=function(){var f=$("file").files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result);if(!j.state||!j.state.R)throw 0;var m={};Object.keys(j.state.R).forEach(function(k){var x=j.state.R[k];x.t=stamp(x.t);m[k]=x});S.R=FX_SYNC_CORE.merge(S.R,m);save();if(sync)sync.schedule();buildView();render()}catch(e){alert("這個檔案不是本頁匯出的討論結果。")}};r.readAsText(f)};
+$("tokbtn").onclick=function(){$("tokrow").hidden=!$("tokrow").hidden};
+$("toksave").onclick=function(){var v=$("tok").value.trim();if(!v){$("tokmsg").textContent="沒有貼權杖";return}try{localStorage.setItem(TOK,v)}catch(e){}$("tok").value="";$("tokmsg").textContent="已存";$("tokrow").hidden=true;if(!D)getData();else sync.load().then(function(){buildView();render(true)})};
+$("tokclr").onclick=function(){try{localStorage.removeItem(TOK)}catch(e){}$("tokmsg").textContent="已清掉";syncState("local")};
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&sync&&token())sync.load().then(function(){buildView();render(true)})});
+window.addEventListener("beforeunload",function(){if(D)keep()});
+getData();
+</script>
+</body>
+</html>
