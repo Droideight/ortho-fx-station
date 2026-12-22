@@ -121,7 +121,7 @@ header h1,#banner h1,nav a,#bar a,h2,h3,th,summary,button,.code,.info .t,.series
 <body>
 <div class="wrap">
 <header>
-<h1><small class="upd" title="最後更新（台灣時間）">2026-12-22 00:01</small>院內新骨折逐例討論 <span id="total"></span></h1>
+<h1><small class="upd" title="最後更新（台灣時間）">2026-12-22 14:23</small>院內新骨折逐例討論 <span id="total"></span></h1>
 <nav id="filters"></nav>
 </header>
 
@@ -131,7 +131,7 @@ header h1,#banner h1,nav a,#bar a,h2,h3,th,summary,button,.code,.info .t,.series
 <span class="state" id="state"></span>
 <button id="prev">上一位</button>
 <button id="next">下一位</button>
-<input id="jump" inputmode="numeric" placeholder="Excel 列號" aria-label="輸入 Excel 列號後按輸入鍵">
+<input id="jump" inputmode="numeric" placeholder="Excel 列號或病歷號" aria-label="輸入 Excel 列號或病歷號後按輸入鍵">
 <button id="exp">匯出討論結果</button>
 <button id="imp">匯入討論結果</button>
 <input type="file" id="file" accept=".json" hidden>
@@ -150,8 +150,8 @@ header h1,#banner h1,nav a,#bar a,h2,h3,th,summary,button,.code,.info .t,.series
 <section>
 <h2>病人與手術</h2>
 <div class="tbl"><table>
-<tr><th>Excel 列</th><th>組別</th><th>手術日</th><th>年齡與性別</th><th>術前 T-score</th><th>治療的骨折節</th><th>預防節</th></tr>
-<tr><td class="num" id="f_r"></td><td id="f_g"></td><td class="num" id="f_d"></td><td id="f_p"></td><td class="num" id="f_t"></td><td id="f_ix"></td><td id="f_pl"></td></tr>
+<tr><th>Excel 列</th><th>病歷號</th><th>組別</th><th>手術日</th><th>年齡與性別</th><th>術前 T-score</th><th>治療的骨折節</th><th>預防節</th></tr>
+<tr><td class="num" id="f_r"></td><td class="num" id="f_ch"></td><td id="f_g"></td><td class="num" id="f_d"></td><td id="f_p"></td><td class="num" id="f_t"></td><td id="f_ix"></td><td id="f_pl"></td></tr>
 </table></div>
 <div class="tbl"><table>
 <tr><th>登錄表已記的新骨折</th><td id="f_reg"></td></tr>
@@ -288,7 +288,7 @@ function stamp(t){return typeof t==="number"?t:(Date.parse(t)||0)}
 Object.keys(S.R).forEach(function(k){S.R[k].t=stamp(S.R[k].t)});
 function $(x){return document.getElementById(x)}
 function el(tag,text,cls){var e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
-function token(){try{return localStorage.getItem(TOK)||""}catch(e){return ""}}
+function token(){try{return localStorage.getItem(TOK)||localStorage.getItem("verify_web_gh_token")||""}catch(e){return ""}}
 function res(d){var a=S.R[d.r];return a&&!a.d?a:undefined}
 function done(d){var a=res(d);return !!(a&&a.v)}
 function changed(d){return done(d)&&res(d).v!==d.pv}
@@ -321,7 +321,7 @@ if(!view.length){$("where").textContent="「"+f[1]+"」目前沒有病人。";re
 var d=D[S.cur],a=res(d)||{},p=view.indexOf(S.cur);
 $("where").textContent="「"+f[1]+"」的第 "+(p+1)+" 位，共 "+view.length+" 位";
 var st=$("state");st.textContent=changed(d)?"討論後改判為"+a.v:(done(d)?"已討論，維持"+a.v:"尚未討論");st.className="state"+(changed(d)?" chg":(done(d)?" done":""));
-$("f_r").textContent=d.r;$("f_g").textContent=d.g.replace("·","，");$("f_d").textContent=d.d;$("f_p").textContent=d.a+" 歲，"+d.s+"性";$("f_t").textContent=d.t||"沒有資料";$("f_ix").textContent=d.ix;$("f_pl").textContent=d.pl;
+$("f_r").textContent=d.r;$("f_ch").textContent=d.ch||"沒有資料";$("f_g").textContent=d.g.replace("·","，");$("f_d").textContent=d.d;$("f_p").textContent=d.a+" 歲，"+d.s+"性";$("f_t").textContent=d.t||"沒有資料";$("f_ix").textContent=d.ix;$("f_pl").textContent=d.pl;
 $("f_reg").textContent=d.reg;$("f_hop").textContent=d.hop;$("f_hmm").textContent=d.hmm||"無";$("f_hmm").style.color=d.hmm?"#b00000":"";$("f_hmm").style.fontWeight=d.hmm?"bold":"";
 $("f_pv").textContent=d.pv;$("f_pvl").textContent=d.pvl||"無";$("f_fe").textContent=d.fe||"無";$("f_pvn").textContent=d.pvn||"無";
 $("f_autobox").style.display=d.auto===1?"flex":"none";
@@ -362,9 +362,9 @@ $("clear").onclick=function(){setMark(D[S.cur].r,{d:1});render()};
 $("prev").onclick=function(){move(-1)};$("next").onclick=function(){move(1)};
 $("all").onchange=function(){document.body.classList.toggle("all",$("all").checked)};
 $("lv").onblur=$("why").onblur=function(){keep()};
-$("jump").onkeydown=function(e){if(e.key!=="Enter")return;var r=$("jump").value.trim(),i=-1;D.forEach(function(d,k){if(d.r===r)i=k});
+$("jump").onkeydown=function(e){if(e.key!=="Enter")return;var r=$("jump").value.trim(),i=-1;D.forEach(function(d,k){if(d.r===r||(d.ch&&d.ch.split("、").indexOf(r.toUpperCase())>=0))i=k});
 if(i<0){$("jump").value="";$("jump").placeholder="查無此列";return}
-keep();if(view.indexOf(i)<0){S.f="all";buildView()}S.cur=i;$("jump").value="";$("jump").placeholder="Excel 列號";$("jump").blur();save();render()};
+keep();if(view.indexOf(i)<0){S.f="all";buildView()}S.cur=i;$("jump").value="";$("jump").placeholder="Excel 列號或病歷號";$("jump").blur();save();render()};
 document.addEventListener("keydown",function(e){var t=e.target.tagName;if(t==="INPUT"||t==="TEXTAREA"){if(e.key==="Escape")e.target.blur();return}
 if(!D||e.metaKey||e.ctrlKey||e.altKey)return;
 if(e.key==="1")decide("新骨折");else if(e.key==="2")decide("不是新骨折");else if(e.key==="3")decide("無法判定");
